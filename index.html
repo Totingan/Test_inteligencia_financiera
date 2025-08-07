@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Inteligencia Financiera en el Hogar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-xl p-6 md:p-10 my-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-2">🧠 Test de Inteligencia Financiera en el Hogar</h1>
+        <p class="text-center text-lg text-gray-600 mb-6">Instrucciones: Responde con sinceridad a cada pregunta, eligiendo la opción que más se acerque a tu realidad actual. Al final, haz clic en "Ver Resultados" para descubrir tu perfil financiero.</p>
+
+        <form id="quizForm" class="space-y-6">
+            <!-- Pregunta 1 -->
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <p class="text-lg font-semibold text-gray-700 mb-3">1. ¿Tienes un presupuesto mensual establecido?</p>
+                <div class="space-y-2">
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q1" value="A" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">A) Sí, lo hago y lo sigo rigurosamente.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q1" value="B" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">B) Sí, pero a veces me desvío.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q1" value="C" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">C) Tengo una idea general, pero no lo escribo.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q1" value="D" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">D) No tengo ningún presupuesto.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <p class="text-lg font-semibold text-gray-700 mb-3">2. ¿Sabes cuánto gastas al mes en cada categoría (alquiler, comida, transporte, etc.)?</p>
+                <div class="space-y-2">
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q2" value="A" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">A) Sí, lo tengo todo detallado.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q2" value="B" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">B) Lo sé más o menos.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q2" value="C" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">C) Solo recuerdo los gastos más grandes.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q2" value="D" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">D) No tengo idea.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <p class="text-lg font-semibold text-gray-700 mb-3">3. ¿Tienes un fondo de emergencia?</p>
+                <div class="space-y-2">
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q3" value="A" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">A) Sí, cubre al menos 3 a 6 meses de gastos.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q3" value="B" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">B) Tengo algo ahorrado, pero no lo suficiente.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q3" value="C" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">C) Apenas estoy comenzando.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q3" value="D" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">D) No tengo nada ahorrado.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <p class="text-lg font-semibold text-gray-700 mb-3">4. ¿Qué porcentaje de tus ingresos logras ahorrar mensualmente?</p>
+                <div class="space-y-2">
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q4" value="A" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">A) Más del 20%.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q4" value="B" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">B) Entre el 10% y 20%.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q4" value="C" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">C) Menos del 10%.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q4" value="D" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">D) Nada, vivo al día.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <p class="text-lg font-semibold text-gray-700 mb-3">5. ¿Tienes deudas activas actualmente?</p>
+                <div class="space-y-2">
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q5" value="A" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">A) No tengo deudas o las pago en su totalidad cada mes.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q5" value="B" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">B) Sí, pero son controladas y las pago puntualmente.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q5" value="C" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">C) Tengo algunas y me cuesta un poco mantenerme al día.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q5" value="D" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">D) Sí, y me siento abrumado/a.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pregunta 6 -->
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <p class="text-lg font-semibold text-gray-700 mb-3">6. ¿Inviertes tu dinero?</p>
+                <div class="space-y-2">
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q6" value="A" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">A) Sí, tengo inversiones diversificadas (fondos, bolsa, bienes raíces, etc.).</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q6" value="B" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">B) Sí, pero solo en una o dos opciones.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q6" value="C" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">C) Estoy investigando cómo invertir.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q6" value="D" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">D) No, no sé por dónde empezar.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pregunta 7 -->
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <p class="text-lg font-semibold text-gray-700 mb-3">7. ¿Cómo manejas las compras no planificadas?</p>
+                <div class="space-y-2">
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q7" value="A" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">A) Rara vez las hago, y si lo hago, están dentro del presupuesto.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q7" value="B" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">B) A veces me doy un gusto, pero sin excederme.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q7" value="C" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">C) Compro sin pensar mucho, si tengo dinero.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q7" value="D" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">D) Compro por impulso, incluso si tengo que endeudarme.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pregunta 8 -->
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <p class="text-lg font-semibold text-gray-700 mb-3">8. ¿Tienes metas financieras claras (corto, mediano y largo plazo)?</p>
+                <div class="space-y-2">
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q8" value="A" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">A) Sí, están definidas y trabajo activamente en ellas.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q8" value="B" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">B) Tengo algunas, pero no son muy concretas.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q8" value="C" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">C) Solo tengo metas a corto plazo.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q8" value="D" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">D) No tengo metas financieras.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pregunta 9 -->
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <p class="text-lg font-semibold text-gray-700 mb-3">9. ¿Conversas sobre finanzas con tu familia o pareja?</p>
+                <div class="space-y-2">
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q9" value="A" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">A) Sí, tenemos reuniones periódicas y decisiones conjuntas.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q9" value="B" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">B) A veces hablamos de dinero, pero no en detalle.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q9" value="C" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">C) Rara vez lo hacemos.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q9" value="D" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">D) Nunca hablamos de dinero.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pregunta 10 -->
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <p class="text-lg font-semibold text-gray-700 mb-3">10. ¿Sabes tu patrimonio neto (activos menos deudas)?</p>
+                <div class="space-y-2">
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q10" value="A" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">A) Sí, lo calculo regularmente.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q10" value="B" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">B) Tengo una idea general.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q10" value="C" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">C) No estoy seguro/a.</span>
+                    </label>
+                    <label class="flex items-center p-3 bg-white rounded-md cursor-pointer hover:bg-slate-100 transition-colors">
+                        <input type="radio" name="q10" value="D" class="form-radio text-indigo-600 h-5 w-5 mr-3">
+                        <span class="text-gray-800">D) Nunca lo he calculado.</span>
+                    </label>
+                </div>
+            </div>
+            
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transition-colors">Ver Resultados</button>
+        </form>
+
+        <!-- Sección de Resultados (inicialmente oculta) -->
+        <div id="results" class="mt-8 hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">✅ Interpretación de Resultados</h2>
+            <div id="scoreDisplay" class="bg-indigo-100 text-indigo-800 font-bold text-center py-4 rounded-lg mb-6 shadow-sm">
+                Tu puntaje es: <span id="finalScore" class="text-3xl">0</span> puntos.
+            </div>
+            <div id="resultDescription" class="p-6 bg-green-50 text-green-800 rounded-lg shadow-md">
+                <!-- Aquí se inyectará la descripción del resultado -->
+            </div>
+            <button onclick="resetQuiz()" class="w-full mt-4 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-3 px-4 rounded-lg shadow-md transition-colors">Volver a Intentar</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const questions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'];
+            let score = 0;
+            let allAnswered = true;
+
+            // Puntuación de las respuestas
+            const scoring = { 'A': 4, 'B': 3, 'C': 2, 'D': 1 };
+
+            // Calcular el puntaje
+            questions.forEach(qName => {
+                const answer = form.querySelector(`input[name="${qName}"]:checked`);
+                if (answer) {
+                    score += scoring[answer.value];
+                } else {
+                    allAnswered = false;
+                }
+            });
+
+            if (!allAnswered) {
+                // Alerta simple sin usar la función alert()
+                const messageBox = document.createElement('div');
+                messageBox.innerHTML = `
+                    <div class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
+                        <div class="bg-white p-6 rounded-lg shadow-2xl text-center max-w-sm">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">¡Atención!</h3>
+                            <p class="text-gray-600 mb-4">Por favor, responde todas las preguntas antes de ver los resultados.</p>
+                            <button onclick="this.parentElement.parentElement.remove()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg">Entendido</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(messageBox);
+                return;
+            }
+
+            // Ocultar formulario y mostrar resultados
+            document.getElementById('quizForm').classList.add('hidden');
+            document.getElementById('results').classList.remove('hidden');
+
+            // Mostrar el puntaje final
+            document.getElementById('finalScore').textContent = score;
+
+            // Determinar y mostrar la descripción del resultado
+            let description = '';
+            let title = '';
+            let color = '';
+
+            if (score >= 36) {
+                title = '🌟 Maestro de las Finanzas';
+                description = '¡Felicidades! Eres un excelente administrador del dinero. Tienes hábitos financieros sólidos, visión a largo plazo y buen control de tus recursos. Tu hogar seguramente está en una buena posición financiera.';
+                color = 'bg-green-50 text-green-800';
+            } else if (score >= 28) {
+                title = '👍 Buen Administrador';
+                description = 'Vas por buen camino. Tienes conocimientos y hábitos adecuados, aunque podrías mejorar en algunas áreas específicas. Fortalece tu fondo de emergencia, inversión o planificación a futuro si es necesario.';
+                color = 'bg-yellow-50 text-yellow-800';
+            } else if (score >= 20) {
+                title = '😬 Administrador Inestable';
+                description = 'Tienes buenas intenciones, pero necesitas más disciplina y conocimiento financiero. Estás en riesgo de enfrentar problemas económicos si no haces cambios. Considera hacer un curso básico de finanzas personales o buscar asesoría.';
+                color = 'bg-orange-50 text-orange-800';
+            } else {
+                title = '🚨 Alarma Financiera';
+                description = 'Tu situación financiera es frágil. Probablemente estás viviendo al día, con poca o ninguna planificación. Es urgente que tomes el control: crea un presupuesto, ahorra, elimina deudas y aprende sobre inversiones. ¡Nunca es tarde!';
+                color = 'bg-red-50 text-red-800';
+            }
+
+            const resultDescriptionDiv = document.getElementById('resultDescription');
+            resultDescriptionDiv.innerHTML = `
+                <h3 class="text-xl font-bold mb-2">${title}</h3>
+                <p>${description}</p>
+            `;
+            resultDescriptionDiv.className = `p-6 rounded-lg shadow-md ${color}`;
+
+            // Desplazar a la sección de resultados
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function resetQuiz() {
+            // Reiniciar el formulario
+            document.getElementById('quizForm').reset();
+            // Ocultar resultados y mostrar formulario
+            document.getElementById('quizForm').classList.remove('hidden');
+            document.getElementById('results').classList.add('hidden');
+            // Desplazar al inicio del formulario
+            document.getElementById('quizForm').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
